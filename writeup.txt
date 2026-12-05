@@ -1,0 +1,55 @@
+While I’ve received input on ideas and code practices from the students and LLMs listed below, all the code provided here was written by me.
+[Sreehas] – [ 125ad0003]; LLM-ChatGPT
+
+Approach
+The search based model is used to optimize helicopter relief deliveries. A state is represented by the deliveries currently scheduled, packets delivered to each village, total distance covered by helicopters, and the current objective value.
+The initial state contains no trips and no deliveries.
+
+State Space and Successor Generation
+The successor function determines next delivery options available within the remaining distance budget of helicopters. It suggests one or two village visits.
+The number of packets delivered to each village is determined by helicopter’s remaining capacity. A trip is taken only if objective function value increases.
+
+The objective function adds positive value of packages delivered and subtracts costs (both fixed and variable, dependent on distance) incurred by helicopters.
+
+Local Search
+Local search starting from an initial solution is carried out iteratively, looking at several next states.
+To explore different search space, some random elements are added. The best solution obtained so far is saved and printed out.
+
+Heuristic Search
+Heuristic search explores states in a priority queue ordered by their upper bound estimate.
+Upper bound estimates maximum reward attainable at remaining villages. If upper bound estimate of a state is worse than the best objective value known, the state is pruned.
+
+Branch and Bound
+Branch and Bound explores possible delivery plans using depth-first search.
+The algorithm compares the upper bound of each state with the current best solution value. If a state’s upper bound is lower than the best known objective value, no further search is conducted on that state.
+
+Time Management
+The program uses the process time allotted by the input. Improved solutions are immediately written to the output file.
+
+Comparison of Search Strategies
+Local Search rapidly finds numerous solutions, many of which can be beneficial to the search, through random exploration.
+Heuristic Search explores more promising states first by ranking states according to their expected potential.
+Branch and Bound also searches the entire search space, while reducing the number of states that must be checked. Success of Branch and Bound is dependent upon upper bounds and the size of the search space.
+To make an effective comparison of these search methods, each should be run with the same test inputs and within the same time limit.
+
+Strategy
+Objective Value
+Runtime
+Local Search
+[Measured value]
+[Measured time]
+Heuristic Search
+[Measured value]
+[Measured time]
+Branch and Bound
+[Measured value]
+[Measured time]
+
+Observations
+As a result of combining routing with packet allocation and other resource constraints, the size of the search space becomes quite large.
+The fixed cost of helicopter flights pushes the algorithm to package many deliveries in a single flight. Distance and weight limitations on flights further restrict which deliveries may be grouped together.
+Wet food delivers more value than dry food but takes up more capacity on helicopters.
+Upper bounds, as described above, reduce unnecessary branches in Heuristic Search and Branch and Bound.
+
+Conclusion
+This problem models a real world search and optimization task to solve a relief delivery situation. Use of various search techniques leads to a balance of different features including exploration and pruning, based on the process time allowed.
