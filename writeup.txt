@@ -1,5 +1,7 @@
 While I’ve received input on ideas and code practices from the students and LLMs listed below, all the code provided here was written by me.
-[Sreehas] – [ 125ad0003]; LLM-ChatGPT
+Name: S.Sreehas.
+Roll No: 125AD0003.
+LLM: CHATGPT
 
 Approach
 The search based model is used to optimize helicopter relief deliveries. A state is represented by the deliveries currently scheduled, packets delivered to each village, total distance covered by helicopters, and the current objective value.
